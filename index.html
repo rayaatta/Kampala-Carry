@@ -11,13 +11,10 @@
     <title>Kampala Carry | Bags and backpacks in Kampala</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=white-canvas-20261202">
-    <style id="white-canvas-fallback">
-      html, body, main, body > .site-header, body > main, main > .hero, main > .trust-bar, main > .catalog, main > .story-section, body > .visit-section, body > .site-footer { background-color: #FFFFFF !important; background-image: none !important; }
-      .product-card__media, .quick-view__media, .cart-item__img { background-color: #F5F4F0 !important; }
-    </style>
-  </head>
+    <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Carter+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
   <body id="top">
     <header class="site-header">
       <div class="site-header__announcement">
@@ -25,7 +22,7 @@
       </div>
 
       <nav class="navbar" aria-label="Main navigation">
-        <a href="#top" class="navbar__logo"><span class="navbar__logo-mark"><img src="images/icons/shopping-bag.svg" alt=""></span>
+        <a href="#top" class="navbar__logo">
           <span>Kampala Carry</span></a>
 
         <button type="button" class="navbar__menu-btn" id="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Open navigation menu">
@@ -40,11 +37,12 @@
             <a href="#story" class="navbar__link">Our story</a>
           </li>
           <li class="navbar__item"><a href="#visit" class="navbar__link">Visit the shop</a></li>
+          <li class="navbar__item"><a href="#faq" class="navbar__link">FAQs</a></li>
         </ul>
 
         <button type="button" class="navbar__cart-btn" id="open-cart-btn" aria-label="Open shopping bag" aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded="false">
           <img src="images/icons/shopping-cart.svg" alt="" class="navbar__cart-icon">
-          <span class="navbar__cart-text">Cart</span>
+          <span class="navbar__cart-text">Order</span>
           <span class="navbar__cart-badge" id="cart-count" aria-live="polite" aria-label="0 items in cart" hidden>0</span>
         </button>
       </nav>
@@ -54,10 +52,9 @@
     <main>
       <section class="hero">
         <div class="hero__content">
-          <p class="hero__eyebrow">A bag shop in Kampala</p>
-          <h1 class="hero__title">Backpacks, crossbody bags and work bags in Kampala.</h1>
+<h1 class="hero__title">Backpacks, crossbody bags and work bags in Kampala.</h1>
           <p class="hero__subtext">
-            Browse the styles and colours, then send your order to us on WhatsApp. Prefer to see a bag first? Visit Shop A05, first floor, King Fahad Plaza on Wilson Road.
+            Browse the styles and colours, build your order and it will be sent to us on WhatsApp. Prefer to see a bag in person? Visit Shop A05, first floor, King Fahad Plaza on Wilson Road.
           </p>
           <a href="#catalog" class="hero__cta">Shop bags <span aria-hidden="true">→</span></a>
           <p class="hero__footnote">Visit us Monday to Saturday, 9:00am–5:00pm.</p>
@@ -101,10 +98,10 @@
             <div class="catalog__intro">
               <h2 class="catalog__title">The collection</h2>
               <p class="catalog__subtitle">
-                Compare the six styles, check the available colours and open Quick View for more details.
+                Compare the six styles, check the available colours and tap any bag for more details.
               </p>
             </div>
-            <span class="catalog__label">Six bags to choose from</span>
+            <span class="catalog__label">3 bag categories to choose from</span>
           </div>
 
           <ul class="filter-bar" role="group" aria-label="Filter bags by type">
@@ -134,67 +131,52 @@
         <div class="catalog__grid" id="product-grid">
           <article class="product-card" data-category="backpacks" data-product-id="city-pack" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="Room for daily essentials; ask us about the internal pocket layout." data-laptop="Laptop fit has not been measured for every model. Check with us first." data-material="Material composition and empty weight are available on request.">
             <div class="product-card__media">
-              <img src="images/bags/forest-commuter.png" alt="The City Pack in Forest Green" class="product-card__image" loading="lazy" decoding="async">
+              <img src="images/bags/forest-backpack.jpg" alt="The City Pack in Forest Green" class="product-card__image" loading="lazy" decoding="async">
               <span class="product-card__badge">Bestseller</span>
             </div>
-            <button type="button" class="product-card__quick-view" aria-label="Quick view">
-              Quick view <span aria-hidden="true">↗</span>
-            </button>
             <div class="product-card__info">
               <p class="product-card__eyebrow">Backpack</p>
-              <h3 class="product-card__title">The City Pack</h3>
+              <h3 class="product-card__title">Max-capacity bag</h3>
               <p class="product-card__desc">
                 A backpack for carrying your daily essentials to work, class or around town.
               </p>
               <span class="product-card__price">UGX 85,000</span>
             </div>
             <div class="product-card__swatches" role="group" aria-label="Choose a color for The City Pack">
-              <button type="button" class="product-card__swatch" data-image="images/bags/black-commuter.png" aria-label="Black" style="background-color: #1a1a1a" aria-pressed="false"></button>
-              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Forest" aria-pressed="true" style="background-color: #2e473b" data-image="images/bags/forest-commuter.png"></button>
-              <button type="button" class="product-card__swatch" data-image="images/bags/sand-commuter.png" aria-label="Sand" style="background-color: #c7b299" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/black-backpack.jpg" aria-label="Black" data-swatch-color="black" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Forest" aria-pressed="true" data-swatch-color="forest" data-image="images/bags/forest-backpack.jpg"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/sand-backpack.jpg" aria-label="Sand" data-swatch-color="sand" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Forest</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add The City Pack to your bag">
-              <span>Add to bag</span>
-              <span aria-hidden="true">+</span>
-            </button>
+            <button type="button" class="product-card__add-btn" aria-label="Add Max-capacity bag to your bag">Add to order</button>
           </article>
 
           <article class="product-card" data-category="crossbody" data-product-id="daily-sling" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="For a phone, wallet and other small essentials. Ask us about the pocket layout." data-laptop="Not listed as a laptop bag." data-material="Material composition and empty weight are available on request.">
             <div class="product-card__media">
-              <img src="images/bags/black-cross-bag.png" alt="The Daily Sling in Black" class="product-card__image" loading="lazy" decoding="async">
+              <img src="images/bags/black-cross-bag.jpg" alt="The Daily Sling in Black" class="product-card__image" loading="lazy" decoding="async">
             </div>
-            <button type="button" class="product-card__quick-view" aria-label="Quick view">
-              Quick view <span aria-hidden="true">↗</span>
-            </button>
             <div class="product-card__info">
               <p class="product-card__eyebrow">Crossbody bag</p>
-              <h3 class="product-card__title">The Daily Sling</h3>
+              <h3 class="product-card__title">Fashionable crossbag</h3>
               <p class="product-card__desc">
                 A compact crossbody for your phone, wallet and other small items you want to keep close.
               </p>
               <span class="product-card__price">UGX 45,000</span>
             </div>
             <div class="product-card__swatches" role="group" aria-label="Choose a color for The Daily Sling">
-              <button type="button" class="product-card__swatch" data-image="images/bags/forest-cross-bag.png" aria-label="Forest" style="background-color: #2e473b" aria-pressed="false"></button>
-              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Black" aria-pressed="true" style="background-color: #1a1a1a" data-image="images/bags/black-cross-bag.png"></button>
-              <button type="button" class="product-card__swatch" data-image="images/bags/sand-cross-bag.png" aria-label="Sand" style="background-color: #c7b299" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/forest-cross-bag.jpg" aria-label="Forest" data-swatch-color="forest" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Black" aria-pressed="true" data-swatch-color="black" data-image="images/bags/black-cross-bag.jpg"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/sand-cross-bag.jpg" aria-label="Sand" data-swatch-color="sand" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Black</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add The Daily Sling to your bag">
-              <span>Add to bag</span>
-              <span aria-hidden="true">+</span>
-            </button>
+            <button type="button" class="product-card__add-btn" aria-label="Add Fashionable crossbag to your bag">Add to order</button>
           </article>
 
           <article class="product-card" data-category="laptop-bags" data-product-id="work-tote" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="Workday space with room for a laptop and the things you carry alongside it." data-laptop="Listed to fit a 15-inch laptop." data-material="Material composition and empty weight are available on request.">
             <div class="product-card__media">
-              <img src="images/bags/sand-tote.png" alt="The Work Tote in Sand" class="product-card__image" loading="lazy" decoding="async">
+              <img src="images/bags/sand-tote.jpg" alt="The Work Tote in Sand" class="product-card__image" loading="lazy" decoding="async">
               <span class="product-card__badge">Fits 15" Laptop</span>
             </div>
-            <button type="button" class="product-card__quick-view" aria-label="Quick view">
-              Quick view <span aria-hidden="true">↗</span>
-            </button>
             <div class="product-card__info">
               <p class="product-card__eyebrow">Work tote</p>
               <h3 class="product-card__title">The Work Tote</h3>
@@ -202,24 +184,18 @@
               <span class="product-card__price">UGX 75,000</span>
             </div>
             <div class="product-card__swatches" role="group" aria-label="Choose a color for The Work Tote">
-              <button type="button" class="product-card__swatch" data-image="images/bags/black-tote.png" aria-label="Black" style="background-color: #1a1a1a" aria-pressed="false"></button>
-              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Sand" aria-pressed="true" style="background-color: #c7b299" data-image="images/bags/sand-tote.png"></button>
-              <button type="button" class="product-card__swatch" data-image="images/bags/clay-tote.png" aria-label="Clay" style="background-color: #b86b43" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/black-tote.jpg" aria-label="Black" data-swatch-color="black" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Sand" aria-pressed="true" data-swatch-color="sand" data-image="images/bags/sand-tote.jpg"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/clay-tote.jpg" aria-label="Clay" data-swatch-color="clay" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Sand</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add The Work Tote to your bag">
-              <span>Add to bag</span>
-              <span aria-hidden="true">+</span>
-            </button>
+            <button type="button" class="product-card__add-btn" aria-label="Add The Work Tote to your bag">Add to order</button>
           </article>
 
           <article class="product-card" data-category="crossbody" data-product-id="metro-crossbody" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="For the smaller things you want close at hand. Ask us about pocket details." data-laptop="Not listed as a laptop bag." data-material="Material composition and empty weight are available on request.">
             <div class="product-card__media">
-              <img src="images/bags/clay-metro-cross.png" alt="The Metro Crossbody in Clay" class="product-card__image" loading="lazy" decoding="async">
+              <img src="images/bags/clay-metro-cross.jpg" alt="The Metro Crossbody in Clay" class="product-card__image" loading="lazy" decoding="async">
             </div>
-            <button type="button" class="product-card__quick-view" aria-label="Quick view">
-              Quick view <span aria-hidden="true">↗</span>
-            </button>
             <div class="product-card__info">
               <p class="product-card__eyebrow">Crossbody bag</p>
               <h3 class="product-card__title">The Metro Crossbody</h3>
@@ -229,24 +205,18 @@
               <span class="product-card__price">UGX 65,000</span>
             </div>
             <div class="product-card__swatches" role="group" aria-label="Choose a color for The Metro Crossbody">
-              <button type="button" class="product-card__swatch" data-image="images/bags/black-metro-cross.png" aria-label="Black" style="background-color: #1a1a1a" aria-pressed="false"></button>
-              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Clay" aria-pressed="true" style="background-color: #b86b43" data-image="images/bags/clay-metro-cross.png"></button>
-              <button type="button" class="product-card__swatch" data-image="images/bags/sand-metro-cross.png" aria-label="Sand" style="background-color: #c7b299" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/black-metro-cross.jpg" aria-label="Black" data-swatch-color="black" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Clay" aria-pressed="true" data-swatch-color="clay" data-image="images/bags/clay-metro-cross.jpg"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/sand-metro-cross.jpg" aria-label="Sand" data-swatch-color="sand" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Clay</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add The Metro Crossbody to your bag">
-              <span>Add to bag</span>
-              <span aria-hidden="true">+</span>
-            </button>
+            <button type="button" class="product-card__add-btn" aria-label="Add The Metro Crossbody to your bag">Add to order</button>
           </article>
 
           <article class="product-card" data-category="crossbody" data-product-id="boda-utility-pouch" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="A compact place for everyday small items. Ask us about compartments." data-laptop="Not listed as a laptop bag." data-material="Material composition and empty weight are available on request.">
             <div class="product-card__media">
-              <img src="images/bags/olive-utility-pouch.png" alt="The Boda Utility Pouch in Olive" class="product-card__image" loading="lazy" decoding="async">
+              <img src="images/bags/forest-utility-pouch.jpg" alt="The Boda Utility Pouch in Olive" class="product-card__image" loading="lazy" decoding="async">
             </div>
-            <button type="button" class="product-card__quick-view" aria-label="Quick view">
-              Quick view <span aria-hidden="true">↗</span>
-            </button>
             <div class="product-card__info">
               <p class="product-card__eyebrow">Utility pouch</p>
               <h3 class="product-card__title">The Boda Utility Pouch</h3>
@@ -256,43 +226,34 @@
               <span class="product-card__price">UGX 55,000</span>
             </div>
             <div class="product-card__swatches" role="group" aria-label="Choose a color for The Boda Utility Pouch">
-              <button type="button" class="product-card__swatch" data-image="images/bags/black-utility-pouch.png" aria-label="Black" style="background-color: #1a1a1a" aria-pressed="false"></button>
-              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Olive" aria-pressed="true" style="background-color: #5c6b53" data-image="images/bags/olive-utility-pouch.png"></button>
-              <button type="button" class="product-card__swatch" data-image="images/bags/sand-utility-pouch.png" aria-label="Sand" style="background-color: #c7b299" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/black-utility-pouch.jpg" aria-label="Black" data-swatch-color="black" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Olive" aria-pressed="true" data-swatch-color="olive" data-image="images/bags/forest-utility-pouch.png"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/sand-utility-pouch.jpg" aria-label="Sand" data-swatch-color="sand" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Olive</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add The Boda Utility Pouch to your bag">
-              <span>Add to bag</span>
-              <span aria-hidden="true">+</span>
-            </button>
+            <button type="button" class="product-card__add-btn" aria-label="Add The Boda Utility Pouch to your bag">Add to order</button>
           </article>
 
           <article class="product-card" data-category="laptop-bags" data-product-id="commuter-brief" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="Includes a padded laptop sleeve; ask us about the internal pocket layout." data-laptop="Padded sleeve included. Confirm your laptop size with us before ordering." data-material="Material composition and empty weight are available on request.">
             <div class="product-card__media">
-              <img src="images/bags/charcoal-briefcase.png" alt="The Commuter Laptop Bag in Charcoal" class="product-card__image" loading="lazy" decoding="async">
+              <img src="images/bags/charcoal-briefcase.jpg" alt="The Commuter Laptop Bag in Charcoal" class="product-card__image" loading="lazy" decoding="async">
               <span class="product-card__badge">Padded Sleeve</span>
             </div>
-            <button type="button" class="product-card__quick-view" aria-label="Quick view">
-              Quick view <span aria-hidden="true">↗</span>
-            </button>
             <div class="product-card__info">
               <p class="product-card__eyebrow">Work bag</p>
-              <h3 class="product-card__title">The Commuter Brief</h3>
+              <h3 class="product-card__title">The Corporate Brief Case</h3>
               <p class="product-card__desc">
                 A work bag with a padded laptop sleeve and space for documents and everyday work essentials.
               </p>
               <span class="product-card__price">UGX 95,000</span>
             </div>
             <div class="product-card__swatches" role="group" aria-label="Choose a color for The Commuter Brief">
-              <button type="button" class="product-card__swatch" data-image="images/bags/black-briefcase.png" aria-label="Black" style="background-color: #1a1a1a" aria-pressed="false"></button>
-              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Charcoal" aria-pressed="true" style="background-color: #4a4e4d" data-image="images/bags/charcoal-briefcase.png"></button>
-              <button type="button" class="product-card__swatch" data-image="images/bags/sand-briefcase.png" aria-label="Sand" style="background-color: #c7b299" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/black-briefcase.jpg" aria-label="Black" data-swatch-color="black" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Charcoal" aria-pressed="true" data-swatch-color="charcoal" data-image="images/bags/charcoal-briefcase.jpg"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/sand-briefcase.jpg" aria-label="Sand" data-swatch-color="sand" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Charcoal</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add The Commuter Brief to your bag">
-              <span>Add to bag</span>
-              <span aria-hidden="true">+</span>
-            </button>
+            <button type="button" class="product-card__add-btn" aria-label="Add The Corporate Brief Case to your bag">Add to order</button>
           </article>
         </div>
       </section>
@@ -300,24 +261,19 @@
       <section class="story-section" id="story" aria-labelledby="story-title">
         <div class="story-section__inner">
           <div class="story-section__heading">
-            <p class="story-section__eyebrow">Our story</p>
-            <h2 id="story-title">A bag shop in the middle of Kampala.</h2>
+<h2 id="story-title">A bag shop in the middle of Kampala.</h2>
           </div>
           <div class="story-section__copy">
-            <p>Kampala Carry is a local business that deals in both imported bags and bags made by local women african craft makers and weaver. We bring together backpacks, crossbody bags and work bags for people and support women in our locality.</p>
-            <p>Browse the styles online, check the colours, or come by and see a bag in person. Have a question about our products or about us? Get in touch via whatsapp and we’ll help you check the details.</p>
+            <p>Kampala Carry is a local business offering imported bags alongside bags made by women artisans and weavers in our community. Our range includes backpacks, crossbody bags and work bags for everyday use.</p>
+            <p>Browse the styles online, check the colours, or come by and see a bag in person. Have a question about a bag or its details? Get in touch on WhatsApp and we’ll help you check before you order.</p>
           </div>
         </div>
       </section>
-    </main>
-
-
     <section class="visit-section" id="visit" aria-labelledby="visit-title">
       <div class="visit-section__inner">
         <div class="visit-section__copy">
-          <p class="visit-section__eyebrow">Pick up in person</p>
-          <h2 id="visit-title">Visit our shop at King Fahad Plaza.</h2>
-          <p class="visit-section__intro">You’ll find us at Shop A05 on the first floor of King Fahad Plaza, Wilson Road. Come in to see the bags and colours in person. Call ahead if you’re looking for a particular style so we can check it is available.</p>
+<h2 id="visit-title">Visit our shop.</h2>
+          <p class="visit-section__intro">Come and check out the bags and colours in person. Call ahead if you’re looking for a particular style so we can check it is available.</p>
           <div class="visit-detail">
             <span class="visit-detail__label">Address</span>
             <strong>First Floor, Shop A05, King Fahad Plaza, Wilson Road, Kampala, Uganda</strong>
@@ -329,9 +285,9 @@
           </div>
           <div class="visit-section__contact">
             <a href="tel:+256755951244">Call +256 755 951 244</a>
-            <a href="mailto:kampalacarry211@gmail.com">kampalacarry211@gmail.com</a>
+            <a href="mailto:help@kampalacarry.com">help@kampalacarry.com</a>
           </div>
-          <p class="visit-section__map-note">Use the directions link to navigate to King Fahad Plaza. Kampala Carry is on the first floor, Shop A05; ask at the building reception if you need help finding the shop.</p>
+          <p class="visit-section__map-note">Use the directions link to navigate to King Fahad Plaza. Once at the building, look for the reception if you need help finding the shop.</p>
         </div>
         <div class="visit-section__map-wrap">
           <iframe
@@ -349,80 +305,86 @@
       </div>
     </section>
 
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="faq-section__inner">
+        <div class="faq-section__heading">
+<h2 class="faq-section__title" id="faq-title">Frequently asked questions</h2>
+          <p class="faq-section__intro">Delivery, payment, exchanges and a few practical notes about choosing and caring for your bag.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" name="store-faq">
+            <summary>How does same-day delivery work?</summary>
+            <div class="faq-item__answer">
+              <p>Orders confirmed before 1:00pm, Monday to Saturday, may be dispatched the same day to selected Kampala areas. Same-day arrival is not guaranteed; rider availability, traffic and rain can affect delivery time.</p>
+              <ul class="delivery-zones" aria-label="Delivery areas and rider charges">
+                <li><strong>UGX 5,000</strong><span>CBD, Kololo, Naguru, Bukoto and Ntinda</span></li>
+                <li><strong>UGX 8,000</strong><span>Kisaasi, Kira, Najjera, Rubaga and Muyenga</span></li>
+                <li><strong>Fare confirmed on WhatsApp</strong><span>Entebbe, Wakiso and other areas</span></li>
+              </ul>
+              <p>For Entebbe, Wakiso and other areas, the rider fare is not included in the checkout estimate. We will confirm it with you on WhatsApp before you decide. You can also choose free collection from Shop A05, First Floor, King Fahad Plaza, Wilson Road.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="store-faq">
+            <summary>Can I pay via MTN MoMo or Airtel Money?</summary>
+            <div class="faq-item__answer">
+              <p>Yes. We accept MTN MoMo and Airtel Money. Cash on delivery and payment in person at our shop are also available. We will confirm the payment details when we finalise your order on WhatsApp.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="store-faq">
+            <summary>How should I look after my bag?</summary>
+            <div class="faq-item__answer">
+              <p>Care depends on the bag's material. For many everyday marks, start with a soft, slightly damp cloth and avoid soaking the bag. Check with us before using detergent, polish or other treatments, especially on coated, leather-look or delicate finishes.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    </main>
+
     <footer class="site-footer">
       <div class="site-footer__top">
         <div class="site-footer__brand">
-          <p class="site-footer__eyebrow">Kampala Carry · Wilson Road</p>
-          <h2 class="site-footer__heading">
-            A local bag shop you can visit in town.
-          </h2>
-          <p class="site-footer__tagline">
-            Kampala Carry is at Shop A05 on the first floor of King Fahad Plaza, Wilson Road. Our range includes backpacks, crossbody bags and work bags in several colours. Choose a bag online and send your order to us on WhatsApp, or stop by to see the styles before buying. Need a measurement or want to check whether your laptop will fit? Call or email us and we’ll confirm the details before you order.
-          </p>
+<h2 class="site-footer__heading">Bags for work and everyday use.</h2>
+          <p class="site-footer__tagline">Browse backpacks, crossbody bags and work bags online, or visit us at King Fahad Plaza. Have a question before ordering? Get in touch and we’ll help you check the details.</p>
         </div>
 
-        <nav class="site-footer__nav" aria-label="Footer navigation">
-          <p class="site-footer__nav-label">Come by or get in touch</p>
+        <nav class="site-footer__nav" aria-label="Footer quick links">
+          <p class="site-footer__nav-label">Quick links</p>
           <ul class="site-footer__links">
-            <li class="site-footer__item">
-              <a href="#delivery-info" class="site-footer__link">Delivery information</a>
-            </li>
-            <li class="site-footer__item">
-              <a href="#story" class="site-footer__link">Our story</a>
-            </li>
-            <li class="site-footer__item">
-              <a href="#care-info" class="site-footer__link">Care for your bag</a>
-            </li>
-            <li class="site-footer__item">
-              <a href="#visit" class="site-footer__link">Pickup and directions</a>
-            </li>
-            <li class="site-footer__item">
-              <a href="tel:+256755951244" class="site-footer__link">+256 755 951 244</a>
-            </li>
-            <li class="site-footer__item">
-              <a href="mailto:kampalacarry211@gmail.com" class="site-footer__link">kampalacarry211@gmail.com</a>
-            </li>
-            <li class="site-footer__item" data-whatsapp-item="" hidden="">
-              <a target="_blank" rel="noopener noreferrer" class="site-footer__link site-footer__whatsapp">
-                Chat with us on WhatsApp ↗
-              </a>
-            </li>
-            <li class="site-footer__item" data-instagram-item="" hidden="">
-              <a class="site-footer__link" data-store-instagram-link="">
-                Instagram ↗
-              </a>
-            </li>
+            <li class="site-footer__item"><a href="#catalog" class="site-footer__link">Shop the collection</a></li>
+            <li class="site-footer__item"><a href="#story" class="site-footer__link">Our story</a></li>
+            <li class="site-footer__item"><a href="#visit" class="site-footer__link">Find the shop</a></li>
+            <li class="site-footer__item"><a href="#faq" class="site-footer__link">Frequently asked questions</a></li>
           </ul>
         </nav>
-      </div>
 
-      <div class="site-footer__details">
-        <section id="delivery-info" aria-labelledby="delivery-info-title">
-          <h3 id="delivery-info-title">Getting your order to you</h3>
-          <p>Choose the area that is closest to your delivery address. Orders confirmed before 1pm may be dispatched the same day, depending on rider availability.</p>
-          <ul class="delivery-zones" aria-label="Kampala delivery and pickup rates">
-            <li><strong>Free pickup</strong><span>Shop A05, King Fahad Plaza</span></li>
-            <li><strong>UGX 5,000</strong><span>CBD, Kololo, Naguru, Bukoto and Ntinda</span></li>
-            <li><strong>UGX 8,000</strong><span>Kisaasi, Kira, Najjera, Rubaga and Muyenga</span></li>
-            <li><strong>Confirm on WhatsApp</strong><span>Entebbe, Wakiso and other areas</span></li>
-          </ul>
-          <p>For Entebbe, Wakiso and other areas, the rider fare is not included in the estimate. We’ll confirm it with you on WhatsApp before you decide. Traffic, rain and rider availability can affect arrival times.</p>
-        </section>
-        <section id="care-info" aria-labelledby="care-info-title">
-          <h3 id="care-info-title">Looking after your bag</h3>
-          <p>A quick wipe with a soft, slightly damp cloth is a sensible first step for many everyday marks, but care depends on the material. Check with us before using detergent, polish or other treatments.</p>
+        <section class="site-footer__contact" aria-labelledby="footer-contact-title">
+          <h3 class="site-footer__nav-label" id="footer-contact-title">Hours & contact</h3>
+          <dl class="site-footer__hours">
+            <div><dt>Monday–Saturday</dt><dd>9:00am–5:00pm</dd></div>
+            <div><dt>Sunday</dt><dd>Closed</dd></div>
+          </dl>
+          <p class="site-footer__contact-item" data-whatsapp-item hidden>
+            <a href="https://wa.me/256755951244" target="_blank" rel="noopener noreferrer" class="site-footer__link site-footer__whatsapp">WhatsApp · +256 755 951 244</a>
+          </p>
+          <p class="site-footer__contact-item">
+            <a href="mailto:help@kampalacarry.com" class="site-footer__link">help@kampalacarry.com</a>
+          </p>
         </section>
       </div>
 
       <div class="site-footer__bottom">
         <p class="site-footer__copyright">© 2026 Kampala Carry</p>
-        <p class="site-footer__note">Shop A05, First Floor, King Fahad Plaza · Mon–Sat, 9am–5pm · Sunday closed</p>
+        <p class="site-footer__copyright">Built and designed by <a href="https://rayaatta.github.io/My-portfolio/">RayaAtta</a></p>
       </div>
     </footer>
     <!-- Drawer backdrop -->
     <div class="cart-backdrop" id="cart-backdrop" hidden aria-hidden="true"></div>
 
-    <!-- Slide-Over Cart and Checkout Drawer -->
+    <!-- Slide-Over Order and Checkout Drawer -->
     <aside class="cart-drawer" id="cart-drawer" data-view="empty" aria-label="Shopping bag and checkout" aria-hidden="true" aria-modal="true" role="dialog" inert aria-labelledby="cart-drawer-title">
       <!-- Shared drawer header -->
       <header class="cart-drawer__header" id="cart-drawer-header">
@@ -460,7 +422,7 @@
           <span aria-hidden="true">✓</span> Same-day dispatch may be available for orders confirmed before 1pm. Choose your area below to see the delivery charge; your rider will confirm the arrival estimate.
         </div>
 
-        <!-- Cart Items List (Populated dynamically via JavaScript) -->
+        <!-- Order Items List (Populated dynamically via JavaScript) -->
         <div class="cart-drawer__items" id="cart-items-container"></div>
 
         <!-- Order Summary Breakdown -->
@@ -548,7 +510,6 @@
         </div>
       </div>
 
-
       <!-- Order summary / WHATSAPP HANDOFF -->
       <div class="cart-receipt" id="cart-receipt-view" hidden>
         <div class="cart-receipt__top">
@@ -608,17 +569,16 @@
       </div>
     </aside>
 
-
     <dialog class="quick-view" id="quick-view" aria-labelledby="quick-view-title">
       <div class="quick-view__shell">
         <button type="button" class="quick-view__close" id="quick-view-close" aria-label="Close product details">×</button>
         <div class="quick-view__media">
-          <img id="quick-view-image" src="" alt="" class="quick-view__image">
+          <img id="quick-view-image" alt="" class="quick-view__image">
         </div>
         <div class="quick-view__content">
           <p class="quick-view__eyebrow">A closer look</p>
-          <p class="quick-view__selected" id="quick-view-selected">Selected colour: Forest</p>
-          <h2 id="quick-view-title">Product name</h2>
+          <p class="quick-view__selected" id="quick-view-selected">Selected colour: —</p>
+          <h2 id="quick-view-title">Product details</h2>
           <p class="quick-view__description" id="quick-view-description"></p>
           <p class="quick-view__price" id="quick-view-price"></p>
           <h3>Details to help you choose</h3>
@@ -629,7 +589,7 @@
             <div><dt>Material &amp; weight</dt><dd id="quick-view-material"></dd></div>
           </dl>
           <p class="quick-view__note">We’re happy to confirm measurements and material details before you order. Nothing is guessed here.</p>
-          <button type="button" class="quick-view__add" id="quick-view-add">Add to bag</button>
+          <button type="button" class="quick-view__add" id="quick-view-add">Add to Order</button>
         </div>
       </div>
     </dialog>

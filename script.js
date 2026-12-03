@@ -3,12 +3,38 @@
 (() => {
   // Store settings: keep the WhatsApp number in international format.
   const CONFIG = {
-    whatsappNumber: '256755951244',
+    whatsappNumber: '256792234115',
+    apiUrl: 'https://script.google.com/macros/s/AKfycbxnGteBQcs3VsizDFKt5sMbONVIb2EqIxhsIBKeH6_p4ASgVRwBUOFAl-NalWy2kWGuKg/exec', //Google Apps Script /exec
+    cartStorageKey: 'kampala_carry_cart_v1',
     instagramUrl: '',
     web3formsAccessKey: '',
     pickupAddress: 'Shop A05, First Floor, King Fahad Plaza, Wilson Road, Kampala, Uganda',
     maxQuantity: 99
   };
+  const COLOR_SWATCH_HEX = {
+    black: '#1a1a1a',
+    forest: '#2e473b',
+    sand: '#c7b299',
+    clay: '#b86b43',
+    olive: '#5c6b53',
+    charcoal: '#4a4e4d',
+    brown: '#6f4e37',
+    grey:'#888'
+  };
+  //cloudinnary links
+  function optimizeCloudinaryUrl(url) {
+  const str = String(url || '').trim();
+  const isCloudinaryUpload =
+    str.includes('res.cloudinary.com') && str.includes('/image/upload/');
+
+  if (!isCloudinaryUpload) {
+    return str;
+  }
+  if (/\/image\/upload\/[^/]*(f_auto|q_auto)/.test(str)) {
+    return str;
+  }
+  return str.replace('/image/upload/', '/image/upload/f_auto,q_auto,w_900/');
+}
 
   // Delivery prices are kept in one place so the form and receipt stay consistent.
   const ZONES = {
@@ -124,7 +150,104 @@
     instagramItem: $('[data-instagram-item]'),
     instagramLink: $('[data-store-instagram-link]')
   };
+  //checking stock
+  function getAvailableStock(productId) {
+  const prod = (typeof products !== 'undefined' ? products : []).find(
+    (p) => String(p.id) === String(productId)
+  );
+  if (!prod) return 0;
+  const stock = Number(prod.stock);
+  return Number.isFinite(stock) && stock > 0 ? Math.floor(stock) : 0;
+  }
+  function addToCartWithStockLimit(productId, requestedQty = 1) {
+  const maxStock = getAvailableStock(productId);
+  if (maxStock <= 0) {
+    showNotice("This bag is currently out of stock.");
+    return;
+  }
 
+  const existing = cart.find(
+    (item) => String(item.id) === String(productId) // + match color variant if you track color per cart row
+  );
+  const currentQty = existing ? Number(existing.qty) || 0 : 0;
+  const desiredQty = Math.max(1, Number(requestedQty) || 1);
+  const nextQty = Math.min(currentQty + desiredQty, maxStock);
+
+  if (nextQty <= currentQty) {
+    showNotice(`Only ${maxStock} in stock right now.`);
+    return;
+  }
+
+  if (existing) {
+    existing.qty = nextQty;
+  } else {
+    cart.push({ ...findProductById(productId), qty: nextQty });
+  }
+
+  if (currentQty + desiredQty > maxStock) {
+    showNotice(`Quantity adjusted to ${maxStock} (maximum available stock).`);
+  }
+
+  saveAndRenderCart();
+  }
+  function validateCartBeforeCheckout() {
+  let adjusted = false;
+  cart = cart
+    .map((item) => {
+      const maxStock = getAvailableStock(item.id);
+      if (maxStock <= 0) {
+        adjusted = true;
+        return null;
+      }
+      if (item.qty > maxStock) {
+        item.qty = maxStock;
+        adjusted = true;
+      }
+      return item;
+    })
+    .filter(Boolean);
+
+  if (adjusted) {
+    saveAndRenderCart();
+    showNotice("Some items in your cart were updated to match current stock.");
+    return false;
+  }
+  return cart.length > 0;
+}
+  //Cart helper
+  function saveCart() {
+    try {
+      localStorage.setItem(CONFIG.cartStorageKey, JSON.stringify(state.cart));
+    } catch (_) {}
+  }
+
+  function loadCart() {
+    addToCartWithStockLimit(productId, requestedQty)
+    try {
+      const raw = localStorage.getItem(CONFIG.cartStorageKey);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(parsed)) return;
+
+      state.cart = parsed
+        .filter((item) => item && item.productId && Number(item.price) > 0)
+        .map((item) => ({
+          id: String(item.id),
+          productId: String(item.productId),
+          title: String(item.title || 'Bag'),
+          colour: String(item.colour || 'Standard'),
+          price: Number(item.price) || 0,
+          image: String(item.image || ''),
+          quantity: Math.min(Math.max(1, Number(item.quantity) || 1), CONFIG.maxQuantity)
+        }));
+
+      if (state.cart.length > 0 && state.view === 'empty') {
+        state.view = 'active';
+        saveCart();
+      }
+    } catch (_) {
+      state.cart = [];
+    }
+  }
   // Utilities
   function checkPageElements() {
     const required = [
@@ -241,6 +364,130 @@
     el.productCards.forEach((card) => {
       card.hidden = category !== 'all' && card.dataset.category !== category;
     });
+  }
+  function parseColorEntries(colorsField, fallbackImage) {
+    const rawList = Array.isArray(colorsField)
+      ? colorsField
+      : String(colorsField || '').split(',');
+
+    const parsed = rawList
+      .map((entry) => String(entry).trim())
+      .filter(Boolean)
+      .map((entry) => {
+        const idx = entry.indexOf(':');
+        if (idx === -1) return { colour: entry, image: fallbackImage };
+        const colour = entry.slice(0, idx).trim();
+        const image = entry.slice(idx + 1).trim() || fallbackImage;
+        return { colour, image };
+      });
+
+    return parsed.length ? parsed : [{ colour: 'Standard', image: fallbackImage }];
+  }
+
+  function buildProductCard(product) {
+    const defaultImg = product.image || '';
+    const entries = parseColorEntries(product.colors, defaultImg);
+    const first = entries[0];
+    const outOfStock = Number(product.stock) <= 0;
+    const category = String(product.category || '').toLowerCase();
+
+    const article = document.createElement('article');
+    article.className = 'product-card';
+    article.dataset.category = category;
+    article.dataset.productId = String(product.id || '');
+    article.dataset.quickImage = defaultImg;
+    if (product.dimensions) article.dataset.dimensions = product.dimensions;
+    if (product.inside) article.dataset.inside = product.inside;
+    if (product.laptop) article.dataset.laptop = product.laptop;
+    if (product.material) article.dataset.material = product.material;
+
+    const media = document.createElement('div');
+    media.className = 'product-card__media';
+
+    const img = document.createElement('img');
+    img.className = 'product-card__image';
+    img.src = first.image || defaultImg;
+    img.alt = `${product.name} in ${first.colour}`;
+    media.append(img);
+
+    if (outOfStock) {
+      const badge = document.createElement('span');
+      badge.className = 'product-card__badge';
+      badge.textContent = 'Sold out';
+      media.append(badge);
+    }
+
+    const info = document.createElement('div');
+    info.className = 'product-card__info';
+
+    const title = document.createElement('h3');
+    title.className = 'product-card__title';
+    title.textContent = product.name;
+
+    const desc = document.createElement('p');
+    desc.className = 'product-card__desc';
+    desc.textContent = product.description || '';
+
+    const price = document.createElement('span');
+    price.className = 'product-card__price';
+    price.textContent = money(Number(product.price) || 0);
+
+    info.append(title, desc, price);
+
+    const swatchesWrap = document.createElement('div');
+    swatchesWrap.className = 'product-card__swatches';
+
+    entries.forEach((entry, index) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const active = index === 0;
+      btn.className = `product-card__swatch${active ? ' product-card__swatch--active' : ''}`;
+      btn.setAttribute('aria-label', entry.colour);
+      btn.setAttribute('aria-pressed', String(active));
+      if (entry.image) btn.dataset.image = entry.image;
+      btn.style.backgroundColor = COLOR_SWATCH_HEX[entry.colour.toLowerCase()] || '#888888';
+      swatchesWrap.append(btn);
+    });
+
+    const colorLabel = document.createElement('p');
+    colorLabel.className = 'product-card__color-name';
+    colorLabel.textContent = first.colour;
+    swatchesWrap.append(colorLabel);
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'product-card__add-btn';
+    addBtn.disabled = outOfStock;
+    addBtn.innerHTML = `<span>${outOfStock ? 'Sold out' : 'Add to Cart'}</span><span aria-hidden="true">+</span>`;
+
+    article.append(media, info, swatchesWrap, addBtn);
+    return article;
+  }
+
+  async function loadCatalogue() {
+    if (!CONFIG.apiUrl) {
+      setupProductImages();
+      return;
+    }
+
+    try {
+      const response = await fetch(CONFIG.apiUrl, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Catalog fetch failed (${response.status})`);
+      const data = await response.json();
+      if (!data.ok || !Array.isArray(data.products) || !data.products.length) {
+        throw new Error('Catalog returned no products');
+      }
+
+      const fragment = document.createDocumentFragment();
+      data.products.forEach((product) => fragment.append(buildProductCard(product)));
+      el.productGrid.replaceChildren(fragment);
+      el.productCards = $$('.product-card', el.productGrid);
+    } catch (error) {
+      console.warn('Kampala Carry: falling back to static cards.', error);
+      el.productCards = $$('.product-card', el.productGrid);
+    }
+
+    setupProductImages();
   }
 
   function changeProductColour(card, swatch) {
@@ -460,6 +707,7 @@
     }
 
     state.cart = state.cart.filter((entry) => entry.quantity > 0);
+    saveCart()
     if (!state.cart.length) state.view = 'empty';
     render();
     if (state.view === 'empty' && state.drawerOpen) el.closeCart.focus();
@@ -615,6 +863,35 @@
     if (!response.ok) throw new Error(`Order notification failed (${response.status}).`);
     const result = await response.json();
     if (!result.success) throw new Error(result.message || 'The order notification was not accepted.');
+  }async function logOrderToSheet(order) {
+    if (!CONFIG.apiUrl) return;
+
+    const payload = {
+      orderId: order.id,
+      customerName: order.customer.name,
+      customerPhone: order.customer.phone,
+      deliveryZone:
+        order.zone === 'pickup' ? 'pickup'
+        : order.zone === 'central' ? 'inner'
+        : order.zone === 'outer' ? 'outer'
+        : 'other',
+      deliveryAddress: order.customer.location,
+      notes: order.customer.notes,
+      items: order.items.map((item) => ({
+        id: item.productId,
+        name: item.title,
+        color: item.colour,
+        qty: item.quantity
+      }))
+    };
+
+    const response = await fetch(CONFIG.apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) throw new Error(`Sheet order log failed (${response.status})`);
   }
 
   function submitOrder(event) {
@@ -630,6 +907,10 @@
 
     sendOrderEmail(order).catch((error) => {
       console.error('Kampala Carry: optional email notification failed.', error);
+    });
+
+    logOrderToSheet(order).catch((error) => {
+      console.error('Kampala Carry: sheet order log failed.', error);
     });
 
     renderReceipt(order);
@@ -733,6 +1014,7 @@
 
   function resetShoppingBag() {
     state.cart = [];
+    saveCart();
     state.view = 'empty';
     state.zone = '';
     state.deliveryFee = 0;
@@ -806,14 +1088,15 @@
     validateCheckout();
   }
 
-  function initialize() {
+  async function initialize() {
     checkPageElements();
     el.drawer.inert = true;
     el.drawer.setAttribute('aria-hidden', 'true');
     el.cartBackdrop.hidden = true;
 
+    loadCart();
     setupContactLinks();
-    setupProductImages();
+    await loadCatalogue();
     bindCatalogueEvents();
     bindNavigationEvents();
     bindCartEvents();

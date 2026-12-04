@@ -4,7 +4,7 @@
   // Store settings: keep the WhatsApp number in international format.
   const CONFIG = {
     whatsappNumber: '256792234115',
-    apiUrl: 'https://script.google.com/macros/s/AKfycbxnGteBQcs3VsizDFKt5sMbONVIb2EqIxhsIBKeH6_p4ASgVRwBUOFAl-NalWy2kWGuKg/exec', //Google Apps Script /exec
+    apiUrl: 'https://script.google.com/macros/s/AKfycbwF3x7rSHTKS6RE359MYw3dIUVTaj8k6uJx4qIniP_WDJKJdJqnoHtzer-r2ZAoJvO6ag/exec', //Google Apps Script /exec
     cartStorageKey: 'kampala_carry_cart_v1',
     instagramUrl: '',
     web3formsAccessKey: '',

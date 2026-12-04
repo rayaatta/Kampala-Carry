@@ -21,23 +21,6 @@
     pickupAddress: 'Shop A05, First Floor, King Fahad Plaza, Wilson Road, Kampala, Uganda',
     maxQuantity: 99
   };
-  const COLOR_SWATCH_HEX = {
-    black: '#1a1a1a',
-    forest: '#2e473b',
-    sand: '#c7b299',
-    clay: '#b86b43',
-    olive: '#2e473b',
-    charcoal: '#4a4e4d',
-    brown: '#6f4e37',
-    grey: '#888888'
-  };
-  // Resize and compress Cloudinary uploads that have no transformation yet.
-  function optimizeCloudinaryUrl(url) {
-    const str = String(url || '').trim();
-    if (!str.includes('res.cloudinary.com') || !str.includes('/image/upload/')) return str;
-    if (/\/image\/upload\/[^/]*(f_auto|q_auto)/.test(str)) return str;
-    return str.replace('/image/upload/', '/image/upload/f_auto,q_auto,w_900/');
-  }
 
   // Delivery prices are kept in one place so the form and receipt stay consistent.
   const ZONES = {
@@ -172,142 +155,6 @@
     instagramItem: $('[data-instagram-item]'),
     instagramLink: $('[data-store-instagram-link]')
   };
-  // Stock rules. Stock is per product, so every colour of a bag shares one pool.
-  const parseStock = (value) => {
-    const stock = Math.floor(Number(value));
-    return Number.isFinite(stock) && stock > 0 ? stock : 0;
-  };
-
-  const canOrder = () => state.stockStatus === 'ready'
-    || state.stockStatus === 'untracked'
-    || (state.stockStatus === 'error' && CONFIG.allowOrdersWithoutStock);
-
-  function stockLimit(productId) {
-    if (!canOrder()) return 0;
-    if (state.stockStatus !== 'ready') return CONFIG.maxQuantity;
-    return Math.min(state.products.get(productId)?.stock || 0, CONFIG.maxQuantity);
-  }
-
-  const quantityInCart = (productId) => state.cart
-    .filter((item) => item.productId === productId)
-    .reduce((sum, item) => sum + item.quantity, 0);
-
-  const remainingStock = (productId) => Math.max(0, stockLimit(productId) - quantityInCart(productId));
-
-  // Bring the saved bag in line with the live catalogue (stock, colours, prices).
-  function reconcileCart() {
-    if (state.stockStatus !== 'ready') return [];
-    const used = new Map();
-    const changes = [];
-
-    state.cart = state.cart.filter((item) => {
-      const product = state.products.get(item.productId);
-      const label = `${item.title} (${item.colour})`;
-      const colour = product?.colours.find(
-        (entry) => entry.colour.toLowerCase() === item.colour.toLowerCase()
-      );
-
-      if (!product || !colour || product.price <= 0) {
-        changes.push(`${label} is no longer available and was removed.`);
-        return false;
-      }
-
-      const taken = used.get(item.productId) || 0;
-      const allowed = Math.min(item.quantity, stockLimit(item.productId) - taken);
-      if (allowed <= 0) {
-        changes.push(`${label} is out of stock and was removed.`);
-        return false;
-      }
-      if (allowed < item.quantity) {
-        changes.push(`${label} was reduced to ${allowed}, the most we have available.`);
-        item.quantity = allowed;
-      }
-      if (item.price !== product.price) {
-        changes.push(`The price of ${item.title} is now ${money(product.price)}.`);
-        item.price = product.price;
-      }
-      item.title = product.title;
-      item.image = colour.image || product.image;
-      used.set(item.productId, taken + item.quantity);
-      return true;
-    });
-
-    saveCart();
-    if (state.view !== 'receipt') state.view = state.cart.length ? 'active' : 'empty';
-    if (changes.length) state.cartNotice = changes.join(' ');
-    return changes;
-  }
-
-  // Saved bag
-  function saveCart() {
-    try {
-      localStorage.setItem(CONFIG.cartStorageKey, JSON.stringify(state.cart));
-    } catch (_) {}
-  }
-
-  function loadCart() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(CONFIG.cartStorageKey) || '[]');
-      if (!Array.isArray(parsed)) return;
-
-      state.cart = parsed
-        .filter((item) => item && item.id && item.productId && Number(item.price) > 0)
-        .map((item) => ({
-          id: String(item.id),
-          productId: String(item.productId),
-          title: String(item.title || 'Bag'),
-          colour: String(item.colour || 'Standard'),
-          price: Number(item.price),
-          image: String(item.image || ''),
-          quantity: Math.min(Math.max(1, Math.floor(Number(item.quantity)) || 1), CONFIG.maxQuantity)
-        }));
-    } catch (_) {
-      state.cart = [];
-    }
-    if (state.view !== 'receipt') state.view = state.cart.length ? 'active' : 'empty';
-  }
-
-  // Short-lived records: an order awaiting a reply, and the last order sent.
-  const memory = {};
-
-  function readRecord(key, maxAge) {
-    let record = memory[key];
-    try { record = JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) {}
-    return record && Date.now() - record.at < maxAge ? record : null;
-  }
-
-  function writeRecord(key, value) {
-    const record = value ? { at: Date.now(), ...value } : null;
-    memory[key] = record;
-    try {
-      if (record) localStorage.setItem(key, JSON.stringify(record));
-      else localStorage.removeItem(key);
-    } catch (_) {}
-  }
-
-  const pendingOrder = () => readRecord(CONFIG.pendingOrderKey, CONFIG.pendingOrderMs);
-  const setPendingOrder = (value) => writeRecord(CONFIG.pendingOrderKey, value);
-
-  // Messages
-  let toastTimer = 0;
-  function showToast(message) {
-    window.clearTimeout(toastTimer);
-    el.toast.textContent = message;
-    el.toast.hidden = false;
-    toastTimer = window.setTimeout(() => { el.toast.hidden = true; }, 4500);
-  }
-
-  async function fetchWithTimeout(url, options, timeout) {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), timeout);
-    try {
-      const response = await fetch(url, { ...options, signal: controller.signal });
-      if (!response.ok) throw new Error(`Request failed (${response.status})`);
-      return await response.text();
-    } finally {
-      window.clearTimeout(timer);
-    }
-  }
 
   // Utilities
   function checkPageElements() {
@@ -431,223 +278,6 @@
     el.productCards.forEach((card) => {
       card.hidden = category !== 'all' && card.dataset.category !== category;
     });
-  }
-  function parseColorEntries(colorsField, fallbackImage) {
-    const parts = Array.isArray(colorsField) ? colorsField : String(colorsField || '').split(',');
-    const entries = [];
-
-    parts.map((part) => String(part).trim()).filter(Boolean).forEach((part) => {
-      // Re-join image links that contain commas, e.g. Cloudinary "f_auto,q_auto".
-      const last = entries.length - 1;
-      if (last >= 0 && entries[last].includes('://') && /^[a-z]{1,3}_[^:]+/.test(part)) {
-        entries[last] += `,${part}`;
-      } else {
-        entries.push(part);
-      }
-    });
-
-    const parsed = entries.map((entry) => {
-      // A bare image link has no colour name; a bare name has no image of its own.
-      if (/^https?:/i.test(entry)) return { colour: 'Standard', image: entry };
-      const index = entry.indexOf(':');
-      if (index === -1) return { colour: entry, image: fallbackImage };
-      return {
-        colour: entry.slice(0, index).trim() || 'Standard',
-        image: entry.slice(index + 1).trim() || fallbackImage
-      };
-    });
-
-    return parsed.length ? parsed : [{ colour: 'Standard', image: fallbackImage }];
-  }
-
-  function categorySlug(value) {
-    const slug = String(value || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    if (slug.startsWith('crossbody')) return 'crossbody';
-    if (slug === 'backpack') return 'backpacks';
-    if (slug === 'laptop-bag') return 'laptop-bags';
-    return slug;
-  }
-
-  function normalizeProduct(raw) {
-    const id = String(raw?.id ?? '').trim();
-    if (!id) return null;
-    const image = String(raw.image || '').trim();
-    const colours = parseColorEntries(raw.colors, image)
-      .map((entry) => ({ colour: entry.colour, image: optimizeCloudinaryUrl(entry.image) }));
-
-    return {
-      id,
-      title: String(raw.name || 'Bag').trim(),
-      description: String(raw.description || ''),
-      price: Number(String(raw.price ?? '').replace(/[^\d.]/g, '')) || 0,
-      stock: parseStock(raw.stock),
-      category: categorySlug(raw.category),
-      image: optimizeCloudinaryUrl(image) || colours[0].image,
-      colours,
-      dimensions: raw.dimensions,
-      inside: raw.inside,
-      laptop: raw.laptop,
-      material: raw.material
-    };
-  }
-
-  function createElement(tag, className, text) {
-    const node = document.createElement(tag);
-    node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
-
-  function buildProductCard(product, selectedColour) {
-    // The customer's own pick, else the colour shown in the sheet's main image.
-    const selected = product.colours.find((entry) => entry.colour === selectedColour)
-      || product.colours.find((entry) => entry.image === product.image)
-      || product.colours[0];
-
-    const article = createElement('article', 'product-card');
-    article.dataset.category = product.category;
-    article.dataset.productId = product.id;
-    ['dimensions', 'inside', 'laptop', 'material'].forEach((key) => {
-      if (product[key]) article.dataset[key] = product[key];
-    });
-
-    const media = createElement('div', 'product-card__media');
-    const img = createElement('img', 'product-card__image');
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.dataset.defaultImage = product.image;
-    img.src = selected.image || product.image;
-    img.alt = `${product.title} in ${selected.colour}`;
-    media.append(img);
-    if (product.stock === 0) media.append(createElement('span', 'product-card__badge', 'Sold out'));
-
-    const info = createElement('div', 'product-card__info');
-    info.append(
-      createElement('h3', 'product-card__title', product.title),
-      createElement('p', 'product-card__desc', product.description),
-      createElement('span', 'product-card__price', money(product.price))
-    );
-
-    const swatches = createElement('div', 'product-card__swatches');
-    swatches.setAttribute('role', 'group');
-    swatches.setAttribute('aria-label', `Choose a colour for ${product.title}`);
-    product.colours.forEach((entry) => {
-      const active = entry === selected;
-      const button = createElement('button', `product-card__swatch${active ? ' product-card__swatch--active' : ''}`);
-      button.type = 'button';
-      button.setAttribute('aria-label', entry.colour);
-      button.setAttribute('aria-pressed', String(active));
-      if (entry.image) button.dataset.image = entry.image;
-      button.style.backgroundColor = COLOR_SWATCH_HEX[entry.colour.toLowerCase()] || '#888888';
-      swatches.append(button);
-    });
-    swatches.append(createElement('p', 'product-card__color-name', selected.colour));
-
-    const add = createElement('button', 'product-card__add-btn', 'Add to order');
-    add.type = 'button';
-
-    article.append(media, info, swatches, add);
-    return article;
-  }
-
-  function renderCatalogue(products) {
-    const chosen = new Map(el.productCards.map((card) => [card.dataset.productId, card.dataset.chosen]));
-    const fragment = document.createDocumentFragment();
-    products.forEach((product) => {
-      const card = buildProductCard(product, chosen.get(product.id));
-      if (chosen.get(product.id)) card.dataset.chosen = chosen.get(product.id);
-      fragment.append(card);
-    });
-    el.productGrid.replaceChildren(fragment);
-    el.productCards = $$('.product-card', el.productGrid);
-    setupProductCards();
-    filterProducts(el.filters.find((button) => button.getAttribute('aria-pressed') === 'true') || el.filters[0]);
-  }
-
-  async function fetchCatalogue() {
-    try {
-      // Don't count our own unanswered order against the stock shown to us.
-      const pending = pendingOrder();
-      const url = pending ? `${CONFIG.apiUrl}?exclude=${encodeURIComponent(pending.id)}` : CONFIG.apiUrl;
-      const text = await fetchWithTimeout(url, { cache: 'no-store' }, CONFIG.catalogueTimeoutMs);
-      const data = JSON.parse(text);
-      if (!data.ok || !Array.isArray(data.products)) throw new Error('Unexpected catalogue response');
-      const products = data.products.map(normalizeProduct).filter(Boolean);
-      if (!products.length) throw new Error('Catalogue returned no products');
-
-      state.products = new Map(products.map((product) => [product.id, product]));
-      state.stockStatus = 'ready';
-      state.serverChecksStock = Number(data.apiVersion) >= 2;
-      const signature = JSON.stringify(products);
-      if (signature !== state.catalogueSignature) {
-        state.catalogueSignature = signature;
-        renderCatalogue(products);
-      }
-      // While an order is being sent, submitOrder decides what happens to the bag.
-      const changes = state.submitting ? [] : reconcileCart();
-      if (changes.length && !state.drawerOpen) showToast('Your bag was updated to match current stock.');
-      return true;
-    } catch (error) {
-      console.warn('Kampala Carry: live stock could not be loaded.', error);
-      if (state.stockStatus !== 'ready') state.stockStatus = 'error';
-      return false;
-    }
-  }
-
-  // Resolves true when fresh stock was received. Overlapping calls share one request.
-  function loadCatalogue() {
-    if (!CONFIG.apiUrl) return Promise.resolve(true);
-    if (!state.catalogueRequest) {
-      if (state.stockStatus === 'error') state.stockStatus = 'loading';
-      state.catalogueRequest = fetchCatalogue().finally(() => {
-        state.catalogueRequest = null;
-        render();
-      });
-      render();
-    }
-    return state.catalogueRequest;
-  }
-
-  // Keep every "add" button and stock note truthful.
-  function addButtonState(productId) {
-    if (state.stockStatus === 'loading') return { label: 'Checking stock…', disabled: true };
-    if (!canOrder()) return { label: 'Stock unavailable', disabled: true };
-    if (stockLimit(productId) === 0) return { label: 'Sold out', disabled: true };
-    if (remainingStock(productId) === 0) return { label: 'All available are in your bag', disabled: true };
-    return { label: 'Add to order', disabled: state.submitting };
-  }
-
-  function applyButtonState(button, productId) {
-    const { label, disabled } = addButtonState(productId);
-    button.textContent = label;
-    button.disabled = disabled;
-    button.removeAttribute('aria-label');
-  }
-
-  function renderStockState() {
-    el.productCards.forEach((card) => {
-      const id = card.dataset.productId;
-      const button = $('.product-card__add-btn', card);
-      if (button) applyButtonState(button, id);
-
-      let note = $('.product-card__stock', card);
-      if (!note) {
-        note = createElement('p', 'product-card__stock');
-        $('.product-card__info', card)?.append(note);
-      }
-      const stock = state.products.get(id)?.stock || 0;
-      const low = state.stockStatus === 'ready' && stock > 0 && stock <= CONFIG.lowStockAt;
-      note.hidden = !low;
-      note.textContent = low ? `Only ${stock} left` : '';
-    });
-
-    if (state.quickViewCard) applyButtonState(el.quickViewAdd, state.quickViewCard.dataset.productId);
-
-    const failed = state.stockStatus === 'error';
-    el.catalogueStatus.hidden = !failed;
-    el.catalogueStatusText.textContent = CONFIG.allowOrdersWithoutStock
-      ? 'We couldn’t load live stock. We’ll confirm availability on WhatsApp.'
-      : 'We couldn’t load live stock, so ordering is paused.';
   }
 
   function changeProductColour(card, swatch) {
@@ -896,9 +526,7 @@
     }
 
     state.cart = state.cart.filter((entry) => entry.quantity > 0);
-    state.cartNotice = '';
-    state.view = state.cart.length ? 'active' : 'empty';
-    saveCart();
+    if (!state.cart.length) state.view = 'empty';
     render();
 
     // The list is redrawn, so put keyboard focus back where it was.
@@ -1068,6 +696,35 @@
     if (!response.ok) throw new Error(`Order notification failed (${response.status}).`);
     const result = await response.json();
     if (!result.success) throw new Error(result.message || 'The order notification was not accepted.');
+  }async function logOrderToSheet(order) {
+    if (!CONFIG.apiUrl) return;
+
+    const payload = {
+      orderId: order.id,
+      customerName: order.customer.name,
+      customerPhone: order.customer.phone,
+      deliveryZone:
+        order.zone === 'pickup' ? 'pickup'
+        : order.zone === 'central' ? 'inner'
+        : order.zone === 'outer' ? 'outer'
+        : 'other',
+      deliveryAddress: order.customer.location,
+      notes: order.customer.notes,
+      items: order.items.map((item) => ({
+        id: item.productId,
+        name: item.title,
+        color: item.colour,
+        qty: item.quantity
+      }))
+    };
+
+    const response = await fetch(CONFIG.apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) throw new Error(`Sheet order log failed (${response.status})`);
   }
 
   // Resolves to { status: 'saved' | 'rejected' | 'unknown' } plus the server's details.
@@ -1206,21 +863,8 @@
     sendOrderEmail(order).catch((error) => {
       console.error('Kampala Carry: optional email notification failed.', error);
     });
-    state.cart = [];
-    saveCart();
-    writeRecord(CONFIG.lastOrderKey, { id: order.id, url });
-    openDrawer();
-    renderReceipt(order, holdHours);
-    loadCatalogue();
-  }
 
-  function renderLastOrder() {
-    const last = readRecord(CONFIG.lastOrderKey, CONFIG.lastOrderMs);
-    const usable = Boolean(last?.url?.startsWith('https://wa.me/'));
-    el.lastOrder.hidden = !(usable && state.view === 'empty');
-    if (!usable) return;
-    el.lastOrderId.textContent = last.id;
-    el.lastOrderLink.href = last.url;
+    renderReceipt(order);
   }
 
   // Drawer and keyboard focus
@@ -1331,7 +975,8 @@
 
   // Leaving the receipt: the bag was already emptied when the order was sent.
   function resetShoppingBag() {
-    state.view = state.cart.length ? 'active' : 'empty';
+    state.cart = [];
+    state.view = 'empty';
     state.zone = '';
     el.form.reset();
     updateZone();
@@ -1421,7 +1066,7 @@
     validateCheckout();
   }
 
-  function initialize() {
+  async function initialize() {
     checkPageElements();
     el.drawer.inert = true;
     el.drawer.setAttribute('aria-hidden', 'true');
@@ -1429,8 +1074,7 @@
 
     loadCart();
     setupContactLinks();
-    setupProductCards();
-    // Bind first so the page responds while stock is still loading.
+    setupProductImages();
     bindCatalogueEvents();
     bindNavigationEvents();
     bindCartEvents();

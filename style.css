@@ -748,6 +748,7 @@ dd {
 .product-card__swatch[data-swatch-color="sand"] { background-color: #c7b299; }
 .product-card__swatch[data-swatch-color="clay"] { background-color: #b86b43; }
 .product-card__swatch[data-swatch-color="charcoal"] { background-color: #4a4e4d; }
+.product-card__swatch[data-swatch-color="brown"] { background-color: #6f4e37; }
 
 /* Brand story */
 
@@ -1857,6 +1858,101 @@ dd {
   width: 100%;
 }
 
+/* Stock messages */
+
+.product-card__stock {
+  margin: 4px 0 0;
+  color: var(--danger);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.product-card__add-btn:disabled,
+.product-card__add-btn:disabled:hover {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.quick-view__add:disabled {
+  border-color: #c7c2b9;
+  background: #e5e2dc;
+  color: #777168;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.catalogue-status,
+.cart-notice {
+  padding: 10px 12px;
+  border-left: 3px solid var(--saddle);
+  background: #fff5df;
+  font-size: 0.85rem;
+}
+
+.catalogue-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalogue-status button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--forest);
+  border-radius: var(--radius);
+  background: #fff;
+  cursor: pointer;
+}
+
+.cart-notice {
+  margin: 0 0 14px;
+}
+
+.cart-item__limit {
+  margin: 5px 0 0;
+  color: var(--saddle);
+  font-size: 0.72rem;
+}
+
+.toast {
+  position: fixed;
+  z-index: 60;
+  bottom: 80px;
+  left: 50%;
+  width: min(100% - 32px, 420px);
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.86rem;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.cart-drawer__last-order {
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px dotted var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.cart-drawer__last-order a {
+  display: block;
+  margin-top: 4px;
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.cart-receipt__hero .cart-receipt__hold {
+  margin-top: 10px;
+  color: var(--saddle);
+  font-weight: 650;
+}
+
 /* Floating WhatsApp link */
 
 .whatsapp-float {
@@ -1981,12 +2077,20 @@ dd {
     transform: translateY(90px);
   }
 
+  /* The staggered layout only suits the unfiltered grid. */
+  .catalog__grid.is-filtered .product-card:nth-child(n) {
+    transform: none;
+  }
+
   .product-card__media {
     aspect-ratio: 1 / 1.08;
   }
 }
 
 @media (max-width: 699px) {
+  /* Keep the open menu above its backdrop so the links can be tapped. */
+  body.mobile-menu-open .site-header { z-index: 41; }
+
   .faq-section__inner { grid-template-columns: 1fr; gap: 22px; }
 
   .hero {

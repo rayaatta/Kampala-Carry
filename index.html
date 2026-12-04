@@ -11,7 +11,6 @@
     <title>Kampala Carry | Bags and backpacks in Kampala</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Carter+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -61,7 +60,7 @@
         </div>
 
         <figure class="hero__media">
-          <img src="images/bags/two-bags.jpeg" alt="Two hand bags on a stone ledge" class="hero__image" fetchpriority="high">
+          <img src="images/bags/two-bags.jpg" alt="Two hand bags on a stone ledge" class="hero__image" fetchpriority="high">
           <figcaption class="hero__badge">A look at the collection</figcaption>
         </figure>
       </section>
@@ -98,7 +97,7 @@
             <div class="catalog__intro">
               <h2 class="catalog__title">The collection</h2>
               <p class="catalog__subtitle">
-                Compare the six styles, check the available colours and tap any bag for more details.
+                Compare the styles, check the available colours and tap any bag for more details.
               </p>
             </div>
             <span class="catalog__label">3 bag categories to choose from</span>
@@ -128,6 +127,11 @@
           </ul>
         </header>
 
+        <div class="catalogue-status" id="catalogue-status" role="status" hidden>
+          <span id="catalogue-status-text"></span>
+          <button type="button" id="catalogue-retry">Try again</button>
+        </div>
+
         <div class="catalog__grid" id="product-grid">
           <article class="product-card" data-category="backpacks" data-product-id="city-pack" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="Room for daily essentials; ask us about the internal pocket layout." data-laptop="Laptop fit has not been measured for every model. Check with us first." data-material="Material composition and empty weight are available on request.">
             <div class="product-card__media">
@@ -148,10 +152,10 @@
               <button type="button" class="product-card__swatch" data-image="images/bags/sand-backpack.jpg" aria-label="Sand" data-swatch-color="sand" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Forest</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add Max-capacity bag to your bag">Add to order</button>
+            <button type="button" class="product-card__add-btn" disabled>Checking stock…</button>
           </article>
 
-          <article class="product-card" data-category="crossbody" data-product-id="daily-sling" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="For a phone, wallet and other small essentials. Ask us about the pocket layout." data-laptop="Not listed as a laptop bag." data-material="Material composition and empty weight are available on request.">
+          <article class="product-card" data-category="crossbody" data-product-id="stylish-cross-body" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="For a phone, wallet and other small essentials. Ask us about the pocket layout." data-laptop="Not listed as a laptop bag." data-material="Material composition and empty weight are available on request.">
             <div class="product-card__media">
               <img src="images/bags/black-cross-bag.jpg" alt="The Daily Sling in Black" class="product-card__image" loading="lazy" decoding="async">
             </div>
@@ -169,7 +173,7 @@
               <button type="button" class="product-card__swatch" data-image="images/bags/sand-cross-bag.jpg" aria-label="Sand" data-swatch-color="sand" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Black</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add Fashionable crossbag to your bag">Add to order</button>
+            <button type="button" class="product-card__add-btn" disabled>Checking stock…</button>
           </article>
 
           <article class="product-card" data-category="laptop-bags" data-product-id="work-tote" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="Workday space with room for a laptop and the things you carry alongside it." data-laptop="Listed to fit a 15-inch laptop." data-material="Material composition and empty weight are available on request.">
@@ -189,7 +193,7 @@
               <button type="button" class="product-card__swatch" data-image="images/bags/clay-tote.jpg" aria-label="Clay" data-swatch-color="clay" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Sand</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add The Work Tote to your bag">Add to order</button>
+            <button type="button" class="product-card__add-btn" disabled>Checking stock…</button>
           </article>
 
           <article class="product-card" data-category="crossbody" data-product-id="metro-crossbody" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="For the smaller things you want close at hand. Ask us about pocket details." data-laptop="Not listed as a laptop bag." data-material="Material composition and empty weight are available on request.">
@@ -210,12 +214,12 @@
               <button type="button" class="product-card__swatch" data-image="images/bags/sand-metro-cross.jpg" aria-label="Sand" data-swatch-color="sand" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Clay</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add The Metro Crossbody to your bag">Add to order</button>
+            <button type="button" class="product-card__add-btn" disabled>Checking stock…</button>
           </article>
 
-          <article class="product-card" data-category="crossbody" data-product-id="boda-utility-pouch" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="A compact place for everyday small items. Ask us about compartments." data-laptop="Not listed as a laptop bag." data-material="Material composition and empty weight are available on request.">
+          <article class="product-card" data-category="crossbody" data-product-id="boda-utility" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="A compact place for everyday small items. Ask us about compartments." data-laptop="Not listed as a laptop bag." data-material="Material composition and empty weight are available on request.">
             <div class="product-card__media">
-              <img src="images/bags/forest-utility-pouch.jpg" alt="The Boda Utility Pouch in Olive" class="product-card__image" loading="lazy" decoding="async">
+              <img src="images/bags/forest-utility-pouch.jpg" alt="The Boda Utility Pouch in Forest" class="product-card__image" loading="lazy" decoding="async">
             </div>
             <div class="product-card__info">
               <p class="product-card__eyebrow">Utility pouch</p>
@@ -227,14 +231,14 @@
             </div>
             <div class="product-card__swatches" role="group" aria-label="Choose a color for The Boda Utility Pouch">
               <button type="button" class="product-card__swatch" data-image="images/bags/black-utility-pouch.jpg" aria-label="Black" data-swatch-color="black" aria-pressed="false"></button>
-              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Olive" aria-pressed="true" data-swatch-color="olive" data-image="images/bags/forest-utility-pouch.png"></button>
+              <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Forest" aria-pressed="true" data-swatch-color="forest" data-image="images/bags/forest-utility-pouch.jpg"></button>
               <button type="button" class="product-card__swatch" data-image="images/bags/sand-utility-pouch.jpg" aria-label="Sand" data-swatch-color="sand" aria-pressed="false"></button>
-              <p class="product-card__color-name" aria-live="polite">Olive</p>
+              <p class="product-card__color-name" aria-live="polite">Forest</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add The Boda Utility Pouch to your bag">Add to order</button>
+            <button type="button" class="product-card__add-btn" disabled>Checking stock…</button>
           </article>
 
-          <article class="product-card" data-category="laptop-bags" data-product-id="commuter-brief" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="Includes a padded laptop sleeve; ask us about the internal pocket layout." data-laptop="Padded sleeve included. Confirm your laptop size with us before ordering." data-material="Material composition and empty weight are available on request.">
+          <article class="product-card" data-category="laptop-bags" data-product-id="briefcase" data-dimensions="Ask us for the exact height, width and depth before ordering." data-inside="Includes a padded laptop sleeve; ask us about the internal pocket layout." data-laptop="Padded sleeve included. Confirm your laptop size with us before ordering." data-material="Material composition and empty weight are available on request.">
             <div class="product-card__media">
               <img src="images/bags/charcoal-briefcase.jpg" alt="The Commuter Laptop Bag in Charcoal" class="product-card__image" loading="lazy" decoding="async">
               <span class="product-card__badge">Padded Sleeve</span>
@@ -250,10 +254,10 @@
             <div class="product-card__swatches" role="group" aria-label="Choose a color for The Commuter Brief">
               <button type="button" class="product-card__swatch" data-image="images/bags/black-briefcase.jpg" aria-label="Black" data-swatch-color="black" aria-pressed="false"></button>
               <button type="button" class="product-card__swatch product-card__swatch--active" aria-label="Charcoal" aria-pressed="true" data-swatch-color="charcoal" data-image="images/bags/charcoal-briefcase.jpg"></button>
-              <button type="button" class="product-card__swatch" data-image="images/bags/sand-briefcase.jpg" aria-label="Sand" data-swatch-color="sand" aria-pressed="false"></button>
+              <button type="button" class="product-card__swatch" data-image="images/bags/brown-briefcase.jpg" aria-label="Brown" data-swatch-color="brown" aria-pressed="false"></button>
               <p class="product-card__color-name" aria-live="polite">Charcoal</p>
             </div>
-            <button type="button" class="product-card__add-btn" aria-label="Add The Corporate Brief Case to your bag">Add to order</button>
+            <button type="button" class="product-card__add-btn" disabled>Checking stock…</button>
           </article>
         </div>
       </section>
@@ -284,7 +288,7 @@
             <span>Sunday: Closed</span>
           </div>
           <div class="visit-section__contact">
-            <a href="tel:+256755951244">Call +256 755 951 244</a>
+            <a href="tel:+256792234115">Call +256 792 234 115</a>
             <a href="mailto:help@kampalacarry.com">help@kampalacarry.com</a>
           </div>
           <p class="visit-section__map-note">Use the directions link to navigate to King Fahad Plaza. Once at the building, look for the reception if you need help finding the shop.</p>
@@ -368,7 +372,7 @@
             <div><dt>Sunday</dt><dd>Closed</dd></div>
           </dl>
           <p class="site-footer__contact-item" data-whatsapp-item hidden>
-            <a href="https://wa.me/256755951244" target="_blank" rel="noopener noreferrer" class="site-footer__link site-footer__whatsapp">WhatsApp · +256 755 951 244</a>
+            <a href="https://wa.me/256792234115" target="_blank" rel="noopener noreferrer" class="site-footer__link site-footer__whatsapp">WhatsApp · +256 792 234 115</a>
           </p>
           <p class="site-footer__contact-item">
             <a href="mailto:help@kampalacarry.com" class="site-footer__link">help@kampalacarry.com</a>
@@ -399,6 +403,8 @@
         </button>
       </header>
 
+      <p class="cart-notice" id="cart-notice" role="alert" hidden></p>
+
       <!-- Empty cart state -->
       <div class="cart-drawer__empty" id="cart-empty-view">
         <div class="cart-drawer__empty-icon" aria-hidden="true"><img src="images/icons/shopping-bag.svg" alt=""></div>
@@ -412,6 +418,10 @@
           Explore the collection
         </a>
         <p class="cart-drawer__empty-note">Delivery starts at UGX 5,000 · Shop pickup is free</p>
+        <p class="cart-drawer__last-order" id="last-order" hidden>
+          Haven’t sent order <strong id="last-order-id"></strong> yet?
+          <a id="last-order-link" href="#" target="_blank" rel="noopener noreferrer">Open it in WhatsApp again ↗</a>
+        </p>
       </div>
 
       <!-- ACTIVE CART & CHECKOUT -->
@@ -457,13 +467,13 @@
           <form class="checkout-form" id="checkout-form" novalidate>
             <div class="checkout-form__field">
               <label for="customer-name" class="checkout-form__label">Full name *</label>
-              <input type="text" id="customer-name" name="name" class="checkout-form__input" placeholder="Your full name" required autocomplete="name">
+              <input type="text" id="customer-name" name="name" maxlength="80" class="checkout-form__input" placeholder="Your full name" required autocomplete="name">
             </div>
 
             <div class="checkout-form__field">
               <label for="customer-phone" class="checkout-form__label">Phone number *</label>
               <div class="checkout-form__input-wrapper">
-                <input type="tel" id="customer-phone" name="phone" class="checkout-form__input" placeholder="07XX XXX XXX or +256..." required autocomplete="tel" inputmode="tel" aria-describedby="phone-hint">
+                <input type="tel" id="customer-phone" name="phone" maxlength="20" class="checkout-form__input" placeholder="07XX XXX XXX or +256..." required autocomplete="tel" inputmode="tel" aria-describedby="phone-hint">
                 <span class="checkout-form__valid-icon" id="phone-valid-icon" aria-hidden="true" hidden>✓</span>
               </div>
               <p class="checkout-form__hint" id="phone-hint">
@@ -485,12 +495,12 @@
 
             <div class="checkout-form__field">
               <label for="customer-location" class="checkout-form__label" id="customer-location-label">Delivery area / landmark *</label>
-              <input type="text" id="customer-location" name="location" class="checkout-form__input" placeholder="e.g. Ntinda, near Acacia Mall" required autocomplete="street-address">
+              <input type="text" id="customer-location" name="location" maxlength="200" class="checkout-form__input" placeholder="e.g. Ntinda, near Acacia Mall" required autocomplete="street-address">
             </div>
 
             <div class="checkout-form__field">
               <label for="customer-notes" class="checkout-form__label">Delivery notes (optional)</label>
-              <textarea id="customer-notes" name="notes" class="checkout-form__textarea" rows="3" placeholder="Anything our rider should know?"></textarea>
+              <textarea id="customer-notes" name="notes" maxlength="500" class="checkout-form__textarea" rows="3" placeholder="Anything our rider should know?"></textarea>
             </div>
 
             <p class="checkout-form__status-text" id="form-status-text" role="status" aria-live="polite">
@@ -522,7 +532,8 @@
           <h2 class="cart-receipt__heading" id="cart-receipt-heading" tabindex="-1">
             Thanks, <span id="receipt-customer-name">—</span>. Here’s what you’ve chosen.
           </h2>
-          <p>We’ve put your order details into WhatsApp. Check that everything looks right, then tap <strong>Send</strong> to place your order. Until you send it, we haven’t received the request.</p>
+          <p>We’ve put your order details into WhatsApp. Check that everything looks right, then tap <strong>Send</strong> to place your order. Until you send it, we haven’t received your message.</p>
+          <p class="cart-receipt__hold" id="receipt-hold" hidden></p>
 </div>
       
         <div class="cart-receipt__card">
@@ -543,7 +554,7 @@
               <dd id="receipt-delivery-fee">—</dd>
             </div>
             <div class="cart-receipt__row cart-receipt__row--paid">
-              <dt>Estimated total</dt>
+              <dt id="receipt-total-label">Total</dt>
               <dd id="receipt-grand-total">—</dd>
             </div>
           </dl>
@@ -589,10 +600,12 @@
             <div><dt>Material &amp; weight</dt><dd id="quick-view-material"></dd></div>
           </dl>
           <p class="quick-view__note">We’re happy to confirm measurements and material details before you order. Nothing is guessed here.</p>
-          <button type="button" class="quick-view__add" id="quick-view-add">Add to Order</button>
+          <button type="button" class="quick-view__add" id="quick-view-add">Add to order</button>
         </div>
       </div>
     </dialog>
+
+    <p class="toast" id="toast" role="status" hidden></p>
 
     <a target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat with Kampala Carry on WhatsApp" hidden="">
       <img src="images/icons/whatsapp.png" alt="">
